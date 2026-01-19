@@ -1,34 +1,6 @@
- 
-@font-face {
-  font-family: 'Hackout';
-  src: url('Fonts/Hackout-Eaw5j.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-}
 
 
- .heart-outline {
-      position: absolute;
-      pointer-events: none;
-      z-index: 1;
-      background: transparent !important;
-      border: none !important;
-      stroke: #ff86b6;
-      fill: none;
-      stroke-width: 2.5;
-      filter: drop-shadow(0 0 12px #ff86b6aa);
-      opacity: 0.75;
-    }
-#gradient {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  transition: opacity 1s ease;
-}
-.top-image {
+op-image {
   width: 100%;
   display: flex;
   justify-content: center; /* center horizontally */
@@ -336,6 +308,7 @@
   
   
   .gallery-wrap {
+    margin-top:80px;
   position: fixed;
   inset: 12vh 0 12vh 0;
   display: flex;
