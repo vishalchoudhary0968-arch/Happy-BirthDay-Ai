@@ -1,98 +1,188 @@
-var gradientColorsArray = new Array(  
-  "#a8edea",   // soft sky blue  
-  "#fed6e3",   // soft pink clouds  
-  "#fceabb",   // warm sunlight  
-  "#d4fc79",   // grassy green  
-  "#96e6a1",   // calm leaf green  
-  "#84fab0",   // mint freshness  
-  "#a6c0fe",   // cool sky fade  
-  "#f9f586",   // bright morning sun  
-  "#ffecd2",   // soft golden hour  
-  "#f6d365",   // mellow sunshine  
-  "#c2ffd8",   // soft mist  
-  "#ff9a9e",   // pink horizon  
-  "#fbc2eb",   // dreamy pink mist  
-  "#cfd9df",   // morning haze  
-  "#e0c3fc",   // lavender glow  
-  "#c2e9fb",   // baby blue sky  
-  "#fdfbfb",   // pure cloud white  
-  "#ffeaa7",   // sun-kissed yellow  
-  "#b6fcd5",   // refreshing spring  
-  "#dff9fb",   // clear morning  
-  "#f3e5f5",   // light lilac  
-  "#fce38a",   // soft pastel yellow  
-  "#ffdde1",   // warm fluffy pink  
-  "#e0f7fa",   // fresh blue breeze  
-  "#eaffd0",   // garden dew green  
-  "#fcd5ce"    // blush pink morning  
-);
+// =========================
+// Animated Gradient
+// =========================
 
+const colors = [
 
+"#ff9a9e",
+"#fad0c4",
+"#fbc2eb",
+"#a18cd1",
+"#84fab0",
+"#8fd3f4",
+"#fccb90",
+"#f6d365",
+"#96e6a1",
+"#a6c1ee",
+"#d4fc79",
+"#43e97b",
+"#fa709a",
+"#30cfd0",
+"#667eea"
 
-var gradientTransitionStep = 0;
+];
 
+let step=0;
 
-var gradientColorIndices = [0, 1, 2, 3];
+let index=[0,1,2,3];
 
+let speed=.003;
 
-var gradientTransitionSpeed = 0.004;
+function hexToRgb(hex){
 
-function updateGradientBackground() {
-    if (typeof jQuery === 'undefined') return; 
+return[
+parseInt(hex.substr(1,2),16),
+parseInt(hex.substr(3,2),16),
+parseInt(hex.substr(5,2),16)
+];
 
-    
-    var currentLeftColorIndex = gradientColorIndices[0];
-    var nextLeftColorIndex = gradientColorIndices[1];
-    var currentRightColorIndex = gradientColorIndices[2];
-    var nextRightColorIndex = gradientColorIndices[3];
-
-    var currentLeftColorHex = gradientColorsArray[currentLeftColorIndex];
-    var nextLeftColorHex = gradientColorsArray[nextLeftColorIndex];
-    var currentRightColorHex = gradientColorsArray[currentRightColorIndex];
-    var nextRightColorHex = gradientColorsArray[nextRightColorIndex];
-
-    var inverseGradientStep = 1 - gradientTransitionStep;
-
-    function hexToRgb(hex) {
-        var r = parseInt(hex.slice(1, 3), 16);
-        var g = parseInt(hex.slice(3, 5), 16);
-        var b = parseInt(hex.slice(5, 7), 16);
-        return [r, g, b];
-    }
-
-    var [rLeftStart, gLeftStart, bLeftStart] = hexToRgb(currentLeftColorHex);
-    var [rLeftEnd, gLeftEnd, bLeftEnd] = hexToRgb(nextLeftColorHex);
-    var [rRightStart, gRightStart, bRightStart] = hexToRgb(currentRightColorHex);
-    var [rRightEnd, gRightEnd, bRightEnd] = hexToRgb(nextRightColorHex);
-
-    var redLeft = Math.round(inverseGradientStep * rLeftStart + gradientTransitionStep * rLeftEnd);
-    var greenLeft = Math.round(inverseGradientStep * gLeftStart + gradientTransitionStep * gLeftEnd);
-    var blueLeft = Math.round(inverseGradientStep * bLeftStart + gradientTransitionStep * bLeftEnd);
-    var leftGradientColor = "rgb(" + redLeft + "," + greenLeft + "," + blueLeft + ")";
-
-    var redRight = Math.round(inverseGradientStep * rRightStart + gradientTransitionStep * rRightEnd);
-    var greenRight = Math.round(inverseGradientStep * gRightStart + gradientTransitionStep * gRightEnd);
-    var blueRight = Math.round(inverseGradientStep * bRightStart + gradientTransitionStep * bRightEnd);
-    var rightGradientColor = "rgb(" + redRight + "," + greenRight + "," + blueRight + ")";
-
-    
-    $('#gradient').css({
-        background: "-webkit-gradient(linear, left top, right top, from(" + leftGradientColor + "), to(" + rightGradientColor + "))"
-    }).css({
-        background: "-moz-linear-gradient(left, " + leftGradientColor + " 0%, " + rightGradientColor + " 100%)"
-    });
-
-    gradientTransitionStep += gradientTransitionSpeed;
-    if (gradientTransitionStep >= 1) {
-        gradientTransitionStep %= 1;
-        gradientColorIndices[0] = gradientColorIndices[1];
-        gradientColorIndices[2] = gradientColorIndices[3];
-
-        gradientColorIndices[1] = (gradientColorIndices[1] + Math.floor(1 + Math.random() * (gradientColorsArray.length - 1))) % gradientColorsArray.length;
-        gradientColorIndices[3] = (gradientColorIndices[3] + Math.floor(1 + Math.random() * (gradientColorsArray.length - 1))) % gradientColorsArray.length;
-    }
 }
 
+function updateGradient(){
 
-setInterval(updateGradientBackground, 50); // It Means 10 milliseconds 
+let c0=hexToRgb(colors[index[0]]);
+let c1=hexToRgb(colors[index[1]]);
+let c2=hexToRgb(colors[index[2]]);
+let c3=hexToRgb(colors[index[3]]);
 
+let istep=1-step;
+
+let color1=`rgb(
+${Math.round(istep*c0[0]+step*c1[0])},
+${Math.round(istep*c0[1]+step*c1[1])},
+${Math.round(istep*c0[2]+step*c1[2])}
+)`;
+
+let color2=`rgb(
+${Math.round(istep*c2[0]+step*c3[0])},
+${Math.round(istep*c2[1]+step*c3[1])},
+${Math.round(istep*c2[2]+step*c3[2])}
+)`;
+
+$("#gradient").css({
+
+background:`linear-gradient(135deg,${color1},${color2})`
+
+});
+
+step+=speed;
+
+if(step>=1){
+
+step%=1;
+
+index[0]=index[1];
+index[2]=index[3];
+
+index[1]=Math.floor(Math.random()*colors.length);
+index[3]=Math.floor(Math.random()*colors.length);
+
+}
+
+}
+
+setInterval(updateGradient,20);
+
+// =========================
+// Mouse Glow
+// =========================
+
+const cursor=document.querySelector(".cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+
+});
+
+// =========================
+// Typing Effect
+// =========================
+
+const words=[
+
+"Welcome",
+"Developer",
+"Designer",
+"Creator",
+"Dreamer"
+
+];
+
+let i=0;
+
+let j=0;
+
+let current="";
+
+let isDeleting=false;
+
+function typing(){
+
+current=words[i];
+
+if(!isDeleting){
+
+j++;
+
+}
+
+else{
+
+j--;
+
+}
+
+document.getElementById("typing").innerHTML=current.substring(0,j);
+
+if(j==current.length){
+
+isDeleting=true;
+
+setTimeout(typing,1000);
+
+return;
+
+}
+
+if(j==0){
+
+isDeleting=false;
+
+i=(i+1)%words.length;
+
+}
+
+setTimeout(typing,isDeleting?50:120);
+
+}
+
+typing();
+
+// =========================
+// Particles
+// =========================
+
+const particleBox=document.getElementById("particles");
+
+for(let i=0;i<80;i++){
+
+const p=document.createElement("div");
+
+p.className="particle";
+
+let size=Math.random()*6+2;
+
+p.style.width=size+"px";
+p.style.height=size+"px";
+
+p.style.left=Math.random()*100+"%";
+
+p.style.animationDuration=8+Math.random()*12+"s";
+
+p.style.animationDelay=Math.random()*10+"s";
+
+particleBox.appendChild(p);
+
+}
