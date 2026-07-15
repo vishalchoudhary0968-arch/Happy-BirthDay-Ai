@@ -30,17 +30,22 @@ op-image {
       letter-spacing: 2px;
       overflow: hidden;
       white-space: nowrap;
+      
+      
     }
 
     .tw {
       font-size: 0.8rem;
        padding-right: 5px;
       animation: blink 0.7s infinite;
+      
     }
 
     @keyframes blink {
       0%, 50% { border-color: rgba(255,255,255,0.75); }
       51%, 100% { border-color: transparent; }
+        width: 250px;
+  overflow-wrap: break-word;
     }
 
 .center {
